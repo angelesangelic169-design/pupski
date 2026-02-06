@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(to bottom, #ffafcc, #ffc8dd, #cdb4db);
+            color: #590d22;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            z-index: 10;
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            color: #a4133c;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            color: #800f2f;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 18px 40px;
+            font-size: 1.8rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            min-width: 180px;
+        }
+        
+        .btn-yes {
+            background-color: #ff4d6d;
+            color: white;
+        }
+        
+        .btn-yes:hover {
+            background-color: #c9184a;
+            transform: scale(1.05);
+        }
+        
+        .btn-no {
+            background-color: #4cc9f0;
+            color: white;
+            position: relative;
+        }
+        
+        .btn-no:hover {
+            background-color: #4361ee;
+        }
+        
+        .message {
+            display: none;
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(to right, #ffafcc, #ffccd5);
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .message h2 {
+            font-size: 2.8rem;
+            color: #a4133c;
+            margin-bottom: 20px;
+        }
+        
+        .message p {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .highlight {
+            color: #ff4d6d;
+            font-weight: bold;
+            font-size: 2rem;
+        }
+        
+        /* Wave animation */
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('https://i.imgur.com/GrWvx4N.png') repeat-x;
+            background-size: 1000px 100px;
+            opacity: 0.6;
+            z-index: 1;
+        }
+        
+        .wave1 {
+            animation: wave-animate 30s linear infinite;
+            opacity: 0.5;
+            bottom: 0;
+        }
+        
+        .wave2 {
+            animation: wave-animate 20s linear infinite;
+            opacity: 0.3;
+            bottom: 10px;
+            animation-delay: -5s;
+        }
+        
+        .wave3 {
+            animation: wave-animate 15s linear infinite;
+            opacity: 0.2;
+            bottom: 15px;
+            animation-delay: -2s;
+        }
+        
+        @keyframes wave-animate {
+            0% {
+                background-position-x: 0;
+            }
+            100% {
+                background-position-x: 1000px;
+            }
+        }
+        
+        /* Hearts */
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            color: #ff4d6d;
+            opacity: 0.7;
+            z-index: 2;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(20deg);
+            }
+        }
+        
+        /* Footer */
+        footer {
+            margin-top: 30px;
+            font-size: 1rem;
+            color: #800f2f;
+            text-align: center;
+            z-index: 10;
+            opacity: 0.8;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .btn {
+                font-size: 1.5rem;
+                padding: 15px 30px;
+                min-width: 150px;
+            }
+            
+            .message h2 {
+                font-size: 2rem;
+            }
+            
+            .message p {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated waves -->
+    <div class="wave wave1"></div>
+    <div class="wave wave2"></div>
+    <div class="wave wave3"></div>
+    
+    <!-- Floating hearts will be added by JavaScript -->
+    
+    <div class="container">
+        <h1>Will You Be My Valentine?</h1>
+        <p class="subtitle">I have a very important question to ask you...</p>
+        
+        <div class="buttons">
+            <button class="btn btn-yes" id="yesBtn">YES!</button>
+            <button class="btn btn-no" id="noBtn">No</button>
+        </div>
+        
+        <div class="message" id="message">
+            <h2><i class="fas fa-heart"></i> I knew you'd say YES! <i class="fas fa-heart"></i></h2>
+            <p>You've made me the happiest person in the world!</p>
+            <p>Can't wait to celebrate with you in</p>
+            <p class="highlight">Puerto Galera, Poopski! <i class="fas fa-heartbeat"></i></p>
+            <p>See you on Valentine's Day, my love!</p>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Made with <i class="fas fa-heart" style="color:#ff4d6d;"></i> for the most special person</p>
+    </footer>
+
+    <script>
+        // Create floating hearts
+        function createHearts() {
+            const heartContainer = document.body;
+            const heartCount = 30;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤';
+                
+                // Random position
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const size = Math.random() * 30 + 15;
+                const delay = Math.random() * 5;
+                
+                heart.style.left = `${posX}vw`;
+                heart.style.top = `${posY}vh`;
+                heart.style.fontSize = `${size}px`;
+                heart.style.animationDelay = `${delay}s`;
+                
+                // Random color
+                const colors = ['#ff4d6d', '#ff8fa3', '#ffb3c1', '#c9184a', '#a4133c'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                heart.style.color = color;
+                
+                heartContainer.appendChild(heart);
+            }
+        }
+        
+        // Move "No" button when hovered or clicked
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const message = document.getElementById('message');
+        
+        noBtn.addEventListener('mouseover', function() {
+            // Move button to random position
+            const container = document.querySelector('.container');
+            const containerRect = container.getBoundingClientRect();
+            
+            const maxX = containerRect.width - noBtn.offsetWidth - 20;
+            const maxY = containerRect.height - noBtn.offsetHeight - 20;
+            
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+            
+            // Change text sometimes
+            const texts = ['Are you sure?', 'Maybe?', 'Think again!', 'Really?', 'Please?', 'Try again!'];
+            const randomText = texts[Math.floor(Math.random() * texts.length)];
+            noBtn.textContent = randomText;
+        });
+        
+        // When "No" button is clicked
+        noBtn.addEventListener('click', function() {
+            // Move button to random position
+            const container = document.querySelector('.container');
+            const containerRect = container.getBoundingClientRect();
+            
+            const maxX = containerRect.width - noBtn.offsetWidth - 20;
+            const maxY = containerRect.height - noBtn.offsetHeight - 20;
+            
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+            
+            // Change text
+            const texts = ['Ouch!', 'Too harsh!', 'Please reconsider!', 'Try the other button!', 'Be nice!'];
+            const randomText = texts[Math.floor(Math.random() * texts.length)];
+            noBtn.textContent = randomText;
+        });
+        
+        // When "Yes" button is clicked
+        yesBtn.addEventListener('click', function() {
+            // Show the message
+            message.style.display = 'block';
+            
+            // Hide the buttons
+            document.querySelector('.buttons').style.display = 'none';
+            
+            // Create celebration effect
+            createCelebration();
+            
+            // Play a sound (if allowed by browser)
+            playCelebrationSound();
+        });
+        
+        // Create celebration effect
+        function createCelebration() {
+            const colors = ['#ff4d6d', '#ff8fa3', '#ffb3c1', '#c9184a'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerHTML = '❤';
+                    
+                    // Random position starting from center
+                    const posX = 50 + (Math.random() * 40 - 20);
+                    const posY = 50 + (Math.random() * 40 - 20);
+                    const size = Math.random() * 40 + 20;
+                    
+                    heart.style.left = `${posX}vw`;
+                    heart.style.top = `${posY}vh`;
+                    heart.style.fontSize = `${size}px`;
+                    heart.style.animation = 'float 3s ease-in-out forwards';
+                    
+                    // Random color
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    heart.style.color = color;
+                    
+                    document.body.appendChild(heart);
+                    
+                    // Remove heart after animation
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 3000);
+                }, i * 100);
+            }
+        }
+        
+        // Play celebration sound
+        function playCelebrationSound() {
+            // Create audio context for simple beep sounds
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                
+                // Play a happy melody
+                playNote(audioContext, 523.25, 0.3, 0); // C5
+                playNote(audioContext, 659.25, 0.3, 200); // E5
+                playNote(audioContext, 783.99, 0.3, 400); // G5
+                playNote(audioContext, 1046.50, 0.5, 600); // C6
+            } catch (e) {
+                // Audio not supported, continue silently
+            }
+        }
+        
+        function playNote(audioContext, frequency, duration, startTime) {
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = frequency;
+            oscillator.type = 'sine';
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime + startTime/1000);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + startTime/1000 + duration);
+            
+            oscillator.start(audioContext.currentTime + startTime/1000);
+            oscillator.stop(audioContext.currentTime + startTime/1000 + duration);
+        }
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            createHearts();
+        });
+    </script>
+</body>
+</html>
